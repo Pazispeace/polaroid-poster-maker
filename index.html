@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Polaroid Poster & Album Maker</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inconsolata:wght@400;500;600;700&family=Oswald:wght@700&family=PT+Sans+Narrow:wght@400;700&family=Staatliches&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="polaroid-poster-maker.css" />
+  </head>
+  <body>
+    <div class="container">
+      <div class="editor-panel">
+        <h1>POLAROID MAKER</h1>
+        <p class="subtitle" id="subtitle">
+          Create your Polaroid-style movie poster
+        </p>
+
+        <div class="form-group">
+          <label>Mode</label>
+          <div class="mode-toggle">
+            <label class="mode-option">
+              <input type="radio" name="projectMode" value="movie" checked />
+              Movie Poster
+            </label>
+            <label class="mode-option">
+              <input type="radio" name="projectMode" value="album" />
+              Music Album
+            </label>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="searchLabel">Search Movie</label>
+          <div class="search-row">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search a movie title"
+            />
+            <button class="search-btn" id="searchButton" type="button">
+              Search
+            </button>
+          </div>
+          <p class="search-note" id="searchStatus"></p>
+          <div class="search-results" id="searchResults"></div>
+        </div>
+
+        <div class="form-group" id="omdbKeyGroup">
+          <label>OMDb API Key</label>
+          <input
+            type="password"
+            id="omdbApiKey"
+            placeholder="Required for movie search"
+          />
+          <p class="search-note">
+            Album search works without a key. Movie search uses OMDb and saves
+            this key in your browser.
+          </p>
+        </div>
+
+        <div class="form-group">
+          <label>Background Color</label>
+          <div class="color-picker-group">
+            <input type="color" id="bgColor" value="#ffffff" />
+            <span class="color-value" id="colorValue">#ffffff</span>
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="imageUploadLabel">Upload Movie Image</label>
+          <div class="file-input-wrapper">
+            <label for="imageUpload" class="file-input-label">
+              Choose Image
+            </label>
+            <input type="file" id="imageUpload" accept="image/*" />
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label id="titleFieldLabel">Title</label>
+          <input type="text" id="titleInput" placeholder="Enter movie title" />
+        </div>
+
+        <div class="form-group">
+          <label id="yearFieldLabel">Release Year</label>
+          <input type="text" id="yearInput" placeholder="e.g., 2024" />
+        </div>
+
+        <div class="form-group">
+          <label id="runtimeFieldLabel">Running Time</label>
+          <input type="text" id="runtimeInput" placeholder="e.g., 120 min" />
+        </div>
+
+        <div class="form-group">
+          <label id="directorFieldLabel">Directed By</label>
+          <input type="text" id="directorInput" placeholder="Director name" />
+        </div>
+
+        <div class="form-group">
+          <label id="producerFieldLabel">Produced By</label>
+          <input type="text" id="producerInput" placeholder="Producer name" />
+        </div>
+
+        <div class="form-group">
+          <label id="starringFieldLabel">Starring</label>
+          <input type="text" id="starringInput" placeholder="Cast members" />
+        </div>
+
+        <button
+          class="download-btn"
+          id="downloadButton"
+          onclick="downloadPoster()"
+        >
+          Download Movie Poster
+        </button>
+      </div>
+
+      <div class="preview-section">
+        <div class="polaroid" id="polaroid">
+          <div class="image-container" id="imageContainer">
+            <img
+              class="poster-image"
+              id="posterImage"
+              alt=""
+              crossorigin="anonymous"
+            />
+            <div class="placeholder" id="imagePlaceholder">
+              Your image will appear here
+            </div>
+          </div>
+          <div class="poster-info">
+            <div>
+              <span class="poster-title" id="displayTitle">Movie Title</span>
+              <span class="poster-year" id="displayYear"></span>
+            </div>
+            <div class="poster-details">
+              <div id="displayRuntime"></div>
+              <div id="displayDirector"></div>
+              <div id="displayProducer"></div>
+              <div id="displayStarring"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+    <script src="polaroid-poster-maker.js"></script>
+  </body>
+</html>
